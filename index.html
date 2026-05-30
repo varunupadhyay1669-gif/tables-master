@@ -485,6 +485,108 @@
     margin-left:6px;vertical-align:middle;
   }
 
+  /* ===== Habit dashboard (Home "Today" card) ===== */
+  .today-card{margin-top:14px}
+  .today-grid{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center}
+  @media (max-width:640px){.today-grid{grid-template-columns:1fr}}
+  .goal-ring{
+    --p:0;--c:var(--ok);
+    width:120px;height:120px;border-radius:50%;
+    background:conic-gradient(var(--c) calc(var(--p)*360deg), rgba(255,255,255,.07) 0);
+    display:grid;place-items:center;position:relative;flex:none;
+    transition:background .5s ease;
+  }
+  .goal-ring::after{content:"";position:absolute;inset:9px;border-radius:50%;background:#0E1322;box-shadow:inset 0 0 0 1px var(--line)}
+  .goal-ring .inner{position:relative;z-index:1;text-align:center;line-height:1}
+  .goal-ring .big{font-family:"Fredoka";font-size:30px}
+  .goal-ring .sub{font-size:10px;color:var(--ink-dim);font-weight:800;letter-spacing:.5px;text-transform:uppercase;margin-top:2px}
+  .today-main{display:flex;flex-direction:column;gap:10px;min-width:0}
+  .today-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .flame{
+    display:inline-flex;align-items:center;gap:8px;font-family:"Fredoka";font-size:20px;
+    padding:6px 14px;border-radius:999px;
+    background:linear-gradient(180deg,rgba(255,107,107,.18),rgba(255,179,71,.12));
+    border:1px solid rgba(255,179,71,.4);color:#FFD7A0;
+  }
+  .flame.cold{background:rgba(255,255,255,.04);border-color:var(--line);color:var(--ink-dim)}
+  .flame .n{font-size:24px}
+  .today-msg{color:var(--ink-dim);font-size:14px;line-height:1.5}
+  .today-msg b{color:var(--ink)}
+  .today-cta{display:flex;gap:10px;flex-wrap:wrap}
+  /* Practice heatmap */
+  .heat{display:flex;gap:3px;flex-wrap:wrap;margin-top:4px}
+  .heat i{width:13px;height:13px;border-radius:3px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.03)}
+  .heat i.h1{background:rgba(0,255,136,.22)}
+  .heat i.h2{background:rgba(0,255,136,.42)}
+  .heat i.h3{background:rgba(0,255,136,.62)}
+  .heat i.h4{background:rgba(0,255,136,.85);box-shadow:0 0 6px rgba(0,255,136,.4)}
+  .heat i.today{outline:2px solid #fff;outline-offset:1px}
+  .heat-wrap{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:11px;color:var(--ink-dim)}
+
+  /* ===== Audio / mic buttons ===== */
+  .iconbtn{
+    width:40px;height:40px;border-radius:12px;border:1px solid var(--line);
+    background:rgba(255,255,255,.04);color:var(--ink);cursor:pointer;font-size:18px;
+    display:grid;place-items:center;flex:none;transition:background .15s,border-color .15s,transform .12s;
+  }
+  .iconbtn:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2)}
+  .iconbtn.on{background:rgba(108,92,231,.2);border-color:rgba(108,92,231,.5)}
+  .iconbtn.listening{background:rgba(255,71,87,.18);border-color:rgba(255,71,87,.5);animation:micPulse 1s ease-in-out infinite}
+  @keyframes micPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,71,87,.4)}50%{box-shadow:0 0 0 10px rgba(255,71,87,0)}}
+
+  /* ===== Modal (fact detail + settings) ===== */
+  .modal-veil{
+    position:fixed;inset:0;z-index:80;background:rgba(5,8,16,.72);backdrop-filter:blur(4px);
+    display:none;place-items:center;padding:18px;
+  }
+  .modal-veil.show{display:grid;animation:fadeIn .2s ease}
+  .modal{
+    width:min(440px,94vw);max-height:90vh;overflow:auto;border-radius:20px;
+    background:linear-gradient(180deg,#161D33,#0F1424);border:1px solid var(--line);
+    box-shadow:0 24px 70px rgba(0,0,0,.6);padding:22px;position:relative;
+  }
+  .modal .x{position:absolute;top:14px;right:14px;width:32px;height:32px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);cursor:pointer;font-size:16px}
+  .modal .x:hover{background:rgba(255,255,255,.08)}
+  .fact-big{font-family:"Fredoka";font-size:clamp(34px,7vw,52px);text-align:center;margin:6px 0 4px}
+  .fact-big .a{color:var(--accent)}
+  .fact-sub{text-align:center;color:var(--ink-dim);font-weight:700;margin-bottom:12px}
+  .strength-meter{height:12px;border-radius:8px;background:rgba(255,255,255,.06);overflow:hidden;margin:10px 0 4px}
+  .strength-meter > i{display:block;height:100%;background:linear-gradient(90deg,#FF6B6B,#FFB347,#F1C40F,#90EE90,#00FF88);transition:width .5s ease}
+  .twin-card{
+    margin-top:12px;padding:12px 14px;border-radius:14px;text-align:left;
+    background:rgba(0,184,148,.1);border:1px solid rgba(0,184,148,.35);color:#9FFCE0;font-weight:700;font-size:14px;
+  }
+  .strategy-card{
+    margin-top:12px;padding:12px 14px;border-radius:14px;text-align:left;
+    background:rgba(108,92,231,.12);border:1px solid rgba(108,92,231,.35);color:#D9D5FF;font-size:14px;line-height:1.5;
+  }
+  .strategy-card .st-title{font-family:"Fredoka";font-size:15px;color:#fff;margin-bottom:4px}
+  .strategy-card .st-step{display:block;margin-top:3px}
+  .strategy-card .st-step b{color:#fff}
+
+  /* Settings rows */
+  .set-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+  .set-row:last-child{border-bottom:0}
+  .set-row .lab2{font-weight:800}
+  .set-row .desc{font-size:12px;color:var(--ink-dim);margin-top:2px}
+  .switch{width:48px;height:28px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid var(--line);position:relative;cursor:pointer;flex:none;transition:background .2s}
+  .switch.on{background:rgba(0,255,136,.4)}
+  .switch::after{content:"";position:absolute;top:2px;left:2px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .2s}
+  .switch.on::after{transform:translateX(20px)}
+  input[type=range]{accent-color:var(--accent);width:130px}
+
+  /* Daily goal ring inside Memory Lab header */
+  .lab-top{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:6px}
+
+  /* placement / diagnostic result */
+  .placement{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:10px 0}
+  .placement .pc{padding:14px;border-radius:14px;text-align:center;border:1px solid var(--line)}
+  .placement .pc .v{font-family:"Fredoka";font-size:26px}
+  .placement .pc .k{font-size:11px;color:var(--ink-dim);font-weight:800;text-transform:uppercase;letter-spacing:.5px}
+  .placement .pc.know{background:rgba(0,255,136,.08);border-color:rgba(0,255,136,.3)}
+  .placement .pc.shaky{background:rgba(255,179,71,.08);border-color:rgba(255,179,71,.3)}
+  .placement .pc.gap{background:rgba(255,71,87,.08);border-color:rgba(255,71,87,.3)}
+
   /* Confetti */
   .confetti{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
   .confetti i{position:absolute;width:10px;height:14px;top:-20px;opacity:0;animation:cfall 1.8s linear forwards}
@@ -518,10 +620,14 @@
       </div>
     </div>
     <div class="spacer"></div>
+    <button class="pill on" id="soundPill" onclick="toggleSound()" title="Speak facts aloud — hearing + saying helps memory stick">
+      <span class="dot"></span><span id="soundLabel">🔊  Sound</span>
+    </button>
     <button class="pill" id="tutorPill" onclick="toggleTutor()" title="Hide progress for live sessions">
       <span class="dot"></span><span id="tutorLabel">Tutor mode: off</span>
     </button>
-    <button class="pill" onclick="resetEverything()" title="Reset all progress on this device">↺ Reset</button>
+    <button class="pill" onclick="openSettings()" title="Settings">⚙ </button>
+    <button class="pill" onclick="resetEverything()" title="Reset all progress on this device">↺ </button>
   </div>
 
   <!-- ============== HOME ============== -->
@@ -545,12 +651,14 @@
 
       <div class="card">
         <h2 class="display">Your progress</h2>
-        <p class="muted" style="margin:0">Mastery is based on your Speed Test best (out of 60).</p>
+        <p class="muted" style="margin:0">Mastery blends every mode — Memory Lab, Speed, MCQ &amp; Fill.</p>
         <div class="progress-grid" id="progressGrid"></div>
         <div class="plabels" id="progressLabels"></div>
         <div class="badges" id="badgeRow"></div>
       </div>
     </div>
+
+    <div class="card today-card" id="todayCard"></div>
 
     <div class="modules" id="modules">
       <div class="mod" data-mod="explore" onclick="goExplore()">
@@ -581,7 +689,7 @@
       <div class="mod" data-mod="smart" onclick="goSmart()">
         <div class="icon">🧠 </div>
         <h3>Memory Lab <span class="due-badge hide" id="dueBadge">0 due</span></h3>
-        <p>Spaced practice — shows each fact right before you'd forget it. Brain science, gamified.</p>
+        <p>★  The one that makes it stick. Adaptive spaced repetition, the twin trick, talk-aloud &amp; strategy coaching. Do it daily.</p>
       </div>
     </div>
   </section>
@@ -849,8 +957,19 @@
     </div>
 
     <div class="card config" id="smartConfig">
+      <div class="lab-top">
+        <div class="goal-ring" id="labGoalRing"><div class="inner"><div class="big" id="labGoalNum">0</div><div class="sub">of <span id="labGoalTarget">20</span></div></div></div>
+        <div class="grow">
+          <div class="today-head">
+            <span class="flame" id="labFlame"><span class="n">🔥 </span><span id="labStreak">0</span>-day streak</span>
+            <span class="box-chip" id="labDueChip">— due now</span>
+          </div>
+          <div class="today-msg" id="labGoalMsg" style="margin-top:8px"></div>
+        </div>
+      </div>
+
       <div class="why-card">
-        <b>The science:</b> Your brain forgets on a schedule — and remembering something <em>just before</em> you'd forget it is what makes it stick. This lab keeps every multiplication fact in one of 5 boxes. Get it right → fact moves <b>up a box</b> (longer wait until you see it again). Get it wrong → it slips <b>down</b>. Five minutes a day beats a one-hour cram, every time.
+        <b>Why this works:</b> Your brain forgets on a curve. This lab shows each fact <em>right before</em> you'd forget it, then spaces the next review further out every time you nail it fast — that's the proven recipe for <b>long-term recall</b>. Answer out loud (🔊  Sound), use the twin trick (7×8 also teaches 8×7), and lean on the strategy hints. <b>Five focused minutes a day</b> beats an hour of cramming.
       </div>
 
       <div class="lab-statline" id="smartStats"></div>
@@ -858,24 +977,25 @@
       <div>
         <div class="lbl">Pick a session</div>
         <div class="session-presets" id="smartPresets">
-          <div class="preset" data-preset="quick"><div class="em">⚡ </div><h4>Quick (10)</h4><p>Due cards first, then a couple of new ones. ~3 min.</p></div>
-          <div class="preset" data-preset="long"><div class="em">📚 </div><h4>Long (20)</h4><p>More reps, more box jumps.</p></div>
+          <div class="preset" data-preset="due"><div class="em">🎯 </div><h4>Daily Review</h4><p>Everything due today + a few fresh facts. The habit-builder. Do this every day.</p></div>
+          <div class="preset" data-preset="calibrate"><div class="em">🧭 </div><h4>Calibrate (2 min)</h4><p>Quick placement check — finds what you already know so we don't waste your time.</p></div>
           <div class="preset" data-preset="hard"><div class="em">🔥 </div><h4>Hard facts</h4><p>The trickies that trip everyone: 6×7, 7×8, 8×9, 9×9, 12×12…</p></div>
-          <div class="preset" data-preset="new"><div class="em">🌱 </div><h4>New cards</h4><p>Introduce 8 facts you haven't seen yet.</p></div>
-          <div class="preset" data-preset="weak"><div class="em">🩹 </div><h4>Weakest 12</h4><p>Facts you've lapsed on most. Targeted repair.</p></div>
+          <div class="preset" data-preset="new"><div class="em">🌱 </div><h4>New cards</h4><p>Introduce 8 facts you haven't met yet.</p></div>
+          <div class="preset" data-preset="weak"><div class="em">🩹 </div><h4>Weakest 12</h4><p>The facts you slip on most. Targeted repair.</p></div>
+          <div class="preset" data-preset="long"><div class="em">📚 </div><h4>Marathon (24)</h4><p>A longer set for a big practice push.</p></div>
         </div>
       </div>
 
       <div>
-        <div class="lbl">Mastery map — 121 facts (2 × 2 → 12 × 12)</div>
+        <div class="lbl">Mastery map — tap any fact to study it <span class="muted">(mirror facts share a colour — learn one, get both)</span></div>
         <div class="lab-table" id="labTable"></div>
         <div class="lab-legend">
           <span><i style="background:rgba(255,255,255,.06);border:1px dashed rgba(255,255,255,.2)"></i>Unseen</span>
-          <span><i style="background:#FF6B6B"></i>Box 1 · learning</span>
-          <span><i style="background:#FFB347"></i>Box 2</span>
-          <span><i style="background:#F1C40F"></i>Box 3</span>
-          <span><i style="background:#90EE90"></i>Box 4</span>
-          <span><i style="background:#00FF88"></i>Box 5 · mastered</span>
+          <span><i style="background:#FF6B6B"></i>Learning</span>
+          <span><i style="background:#FFB347"></i>Shaky</span>
+          <span><i style="background:#F1C40F"></i>Familiar</span>
+          <span><i style="background:#90EE90"></i>Solid</span>
+          <span><i style="background:#00FF88"></i>Mastered</span>
           <span><i style="background:#0A0E1A;box-shadow:0 0 0 2px #fff inset"></i>Dot = due now</span>
         </div>
       </div>
@@ -889,13 +1009,18 @@
         <div class="stat"><div class="v" id="smartStreak">0</div><div class="k">Streak</div></div>
       </div>
       <div class="card qcard">
-        <div class="qcounter"><span class="box-chip" id="smartBoxChip">📦  Box —</span></div>
+        <div class="qcounter"><span class="box-chip" id="smartBoxChip">📦  New fact</span></div>
         <div class="qstem" id="smartStem"></div>
-        <input class="blank-input" id="smartInput" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" />
+        <div class="row" style="justify-content:center;align-items:center;gap:10px;margin-top:6px">
+          <input class="blank-input" id="smartInput" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" />
+          <button class="iconbtn" id="smartMic" onclick="smartListen()" title="Say your answer out loud">🎤 </button>
+        </div>
         <div class="row" style="justify-content:center;margin-top:14px">
           <button class="btn small" onclick="submitSmart()">Submit</button>
         </div>
         <div class="feedback" id="smartFeedback">&nbsp;</div>
+        <div class="hide twin-card" id="smartTwin"></div>
+        <div class="hide strategy-card" id="smartStrategy"></div>
         <div class="hide mnemonic-card" id="smartMnemonic"></div>
         <div class="hide" id="smartBoxJump"></div>
       </div>
@@ -928,6 +1053,52 @@
 </div>
 
 <div class="confetti" id="confetti"></div>
+
+<!-- ===== Fact study modal ===== -->
+<div class="modal-veil" id="factVeil" onclick="if(event.target===this)closeFact()">
+  <div class="modal" id="factModal">
+    <button class="x" onclick="closeFact()">✕ </button>
+    <div class="fact-big" id="factBig"></div>
+    <div class="fact-sub" id="factSub"></div>
+    <div class="strength-meter"><i id="factStrength" style="width:0%"></i></div>
+    <div class="muted" id="factStrengthLbl" style="text-align:center;font-size:12px"></div>
+    <div id="factTwin" class="twin-card"></div>
+    <div id="factStrategy" class="strategy-card"></div>
+    <div id="factMnemonic" class="mnemonic-card" style="margin-top:12px"></div>
+    <div class="row" style="margin-top:16px;justify-content:center">
+      <button class="btn small ghost" onclick="hearCurrentFact()">🔊  Hear it</button>
+      <button class="btn small" onclick="drillCurrentFact()">Drill this now →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Settings modal ===== -->
+<div class="modal-veil" id="setVeil" onclick="if(event.target===this)closeSettings()">
+  <div class="modal">
+    <button class="x" onclick="closeSettings()">✕ </button>
+    <h2 class="display" style="margin-top:0">Settings</h2>
+    <div class="set-row">
+      <div><div class="lab2">🔊  Speak facts aloud</div><div class="desc">Hearing &amp; saying answers builds a second memory path (dual-coding).</div></div>
+      <div class="switch" id="setSound" onclick="setToggle('sound')"></div>
+    </div>
+    <div class="set-row">
+      <div><div class="lab2">🗣  Voice speed</div><div class="desc">How fast the voice reads each fact.</div></div>
+      <input type="range" id="setRate" min="0.6" max="1.2" step="0.05" oninput="setRate(this.value)" />
+    </div>
+    <div class="set-row">
+      <div><div class="lab2">🎯  Daily goal</div><div class="desc">Facts to review each day. Small &amp; consistent wins.</div></div>
+      <input type="range" id="setGoal" min="10" max="60" step="5" oninput="setGoal(this.value)" />
+    </div>
+    <div class="set-row">
+      <div><div class="lab2" id="setGoalVal">20 facts/day</div><div class="desc">A streak only counts days you hit practice — not the goal. The goal is your stretch target.</div></div>
+      <div></div>
+    </div>
+    <div class="row" style="margin-top:14px;justify-content:flex-end">
+      <button class="btn small ghost" onclick="speak('Three times four is twelve')">Test voice 🔊 </button>
+      <button class="btn small" onclick="closeSettings()">Done</button>
+    </div>
+  </div>
+</div>
 
 <script>
 /* ============================================================
@@ -996,6 +1167,9 @@ function loadState(){
       badges: {},        // {id:true}
       stats: { rounds:0, correct:0, wrong:0 },
       smart: { facts:{}, totalAnswered:0, totalCorrect:0, sessionsCompleted:0 },
+      lab: { facts:{}, totalAnswered:0, totalCorrect:0, sessionsCompleted:0, migrated:false },
+      daily: { streak:0, best:0, last:"", goal:20, history:{} },
+      settings: { sound:true, rate:0.95, voiceAnswer:false },
     }, s);
   }catch(e){ return null; }
 }
@@ -1023,7 +1197,13 @@ function go(name,fn){
   return function(){ fn && fn(); setScreen(name); };
 }
 
-function goHome(){ renderHome(); setScreen("home"); }
+function stopAudioAndTimers(){
+  try{ if ('speechSynthesis' in window) speechSynthesis.cancel(); }catch(e){}
+  if (typeof chantTimer!=="undefined" && chantTimer){ clearInterval(chantTimer); chantTimer=null; }
+  if (typeof explorerChant!=="undefined") explorerChant=false;
+  if (typeof recog!=="undefined" && recog){ try{recog.stop();}catch(e){} recog=null; }
+}
+function goHome(){ stopAudioAndTimers(); renderHome(); setScreen("home"); }
 function goExplore(){ renderExplore(); setScreen("explore"); }
 function goMCQ(){ resetMCQ(); setScreen("mcq"); }
 function goSpeed(){ resetSpeed(); setScreen("speed"); }
@@ -1059,11 +1239,17 @@ function checkBrainBadge(){
   if (mastered.length >= 11) earnBadge("brain");
 }
 function masteryPct(t){
-  // Combine: best MCQ %, best Speed accuracy, best Fill %
+  // Combine: best MCQ %, best Speed accuracy, best Fill %, and Memory Lab strength
   const m = state.bestMCQ[t]||0;
   const f = state.bestFill[t]||0;
   const sp = state.bestSpeed[t] ? state.bestSpeed[t].accuracy : 0;
-  return Math.max(m,f,sp);
+  let labAvg = 0;
+  if (state.lab && state.lab.facts){
+    let sum=0, n=0;
+    for (let b=2;b<=12;b++){ sum += factStrength(state.lab.facts[canonKey(t,b)]); n++; }
+    labAvg = n ? Math.round(sum/n) : 0;
+  }
+  return Math.max(m,f,sp,labAvg);
 }
 
 /* ============ Render: Home ============ */
@@ -1076,6 +1262,8 @@ function renderHome(){
   // Tutor pill
   $("#tutorPill").classList.toggle("on", state.tutor);
   $("#tutorLabel").textContent = "Tutor mode: " + (state.tutor?"on":"off");
+  renderTodayCard();
+  syncSoundUI();
   updateDueBadge();
 }
 
@@ -1133,7 +1321,7 @@ function toggleTutor(){
   state.tutor = !state.tutor; saveState();
   $("#tutorPill").classList.toggle("on", state.tutor);
   $("#tutorLabel").textContent = "Tutor mode: " + (state.tutor?"on":"off");
-  renderProgress(); renderBadges();
+  renderProgress(); renderBadges(); renderTodayCard(); updateDueBadge();
 }
 function resetEverything(){
   if(!confirm("Reset ALL progress on this device? This cannot be undone.")) return;
@@ -1244,9 +1432,10 @@ function exToggleChant(){
       i = (i%12)+1;
       el.textContent = `${t} × ${i} = ${t*i}`;
       el.classList.add("pulse");
+      sayFact(t, i);   // chant aloud — hearing + reading builds the memory trace
     };
     tick();
-    chantTimer = setInterval(tick, 900);
+    chantTimer = setInterval(tick, state.settings && state.settings.sound ? 1600 : 900);
   } else {
     el.classList.add("hide");
     if (chantTimer){ clearInterval(chantTimer); chantTimer=null; }
@@ -1338,6 +1527,7 @@ function answerMCQ(v, btn, q){
   if (btn.classList.contains("correct") || btn.classList.contains("wrong")) return;
   $$(".opt").forEach(b=>b.style.pointerEvents="none");
   const correct = v===q.ans;
+  recordFactResult(q.a, q.b, correct, null);
   if (correct){
     btn.classList.add("correct");
     mcq.score++;
@@ -1505,6 +1695,7 @@ function renderSpeedQ(){
   $("#spStem").innerHTML = `<span class="a">${q.a}</span> × <span class="b">${q.b}</span> = ?`;
   $("#spInput").value = "";
   $("#spQDone").textContent = speed.i;
+  speed.qStart = Date.now();
 }
 function tickSpeed(){
   if (!speed || speed.ended) return;
@@ -1524,7 +1715,9 @@ function submitSpeedAnswer(){
   const v = parseInt(i.value,10);
   if (isNaN(v)) return;
   const q = speed.qs[speed.i];
+  const spMs = Date.now() - (speed.qStart || Date.now());
   if (v===q.ans){
+    recordFactResult(q.a, q.b, true, spMs);
     speed.ok++;
     i.classList.remove("flash-bad","flash-ok"); void i.offsetWidth; i.classList.add("flash-ok");
     $("#spOk").textContent = speed.ok;
@@ -1533,6 +1726,7 @@ function submitSpeedAnswer(){
     renderSpeedQ();
     i.focus();
   } else {
+    recordFactResult(q.a, q.b, false, spMs);
     speed.bad++;
     i.classList.remove("flash-bad","flash-ok"); void i.offsetWidth; i.classList.add("flash-bad");
     $("#spBad").textContent = speed.bad;
@@ -1708,6 +1902,7 @@ function answerFill(val){
   let correct;
   if (q.input==="tf") correct = (val===q.correct);
   else correct = (parseInt(val,10) === parseInt(q.correct,10));
+  recordFactResult(q.a, q.b, correct, null);
   fill.byType[q.type] = fill.byType[q.type] || {ok:0,total:0};
   fill.byType[q.type].total++;
   if (correct){
@@ -1898,6 +2093,7 @@ function renderArenaQ(){
   }
 }
 function arenaAnswer(correct, q, userVal){
+  if (q && q.a && q.b) recordFactResult(q.a, q.b, correct, null);
   if (correct){
     arena.score++; arena.streak++;
     // boss takes damage
@@ -1976,40 +2172,37 @@ function openCert(t){
   setScreen("cert");
 }
 
-/* ============ Memory Lab (Spaced Repetition) ============
+/* ============ Unified Memory Engine ============
+   Every answer in EVERY mode (Memory Lab, MCQ, Speed, Fill, Arena) flows through
+   recordFactResult(), so the whole app trains ONE spaced-repetition memory model.
+
    Research basis:
-   - Ebbinghaus forgetting curve (1885): memory decays predictably.
-   - Spacing effect (Cepeda et al. 2008 meta-analysis): expanding intervals beat massed practice.
+   - Spacing effect (Cepeda et al. 2008 meta-analysis): expanding intervals beat cramming.
    - Testing effect (Roediger & Karpicke 2006): active recall >> re-reading.
-   - Leitner system (1972): graduate by box, demote on lapse.
-   - Elaboration (Pressley & Levin): mnemonics dramatically help "killer facts".
+   - SM-2 / SuperMemo (Wozniak): ease-adjusted expanding intervals, graded by how
+     fast & confident the recall was — not just right/wrong.
+   - Commutativity: a×b = b×a, so 66 unique facts (not 121). Learn one, get the twin.
+   - Derived-fact strategies / number sense (Baroody): teach HOW to get there.
+   - Dual coding (Paivio): pair the visual with hearing & saying it out loud.
    - Interleaving (Rohrer & Taylor 2007): mix facts within a session.
+   - Distributed daily practice + habit streak: spacing only works if you come back.
 ============================================================ */
-const BOX_INTERVALS = {
-  1:  60 * 1000,               // 1 minute
-  2:  10 * 60 * 1000,          // 10 minutes
-  3:  24 * 60 * 60 * 1000,     // 1 day
-  4:  3  * 24 * 60 * 60 * 1000,// 3 days
-  5:  7  * 24 * 60 * 60 * 1000,// 7 days
-};
-const BOX_LABEL = {
-  0:"📦  New fact",
-  1:"📦  Box 1 · just learning",
-  2:"📦  Box 2 · getting there",
-  3:"📦  Box 3 · familiar",
-  4:"📦  Box 4 · solid",
-  5:"⭐  Box 5 · mastered",
-};
-const BOX_NEXT  = { 1:"about a minute", 2:"about 10 minutes", 3:"tomorrow", 4:"in 3 days", 5:"in a week" };
+const DAY = 24*60*60*1000;
+const MIN = 60*1000;
+function clamp(x,a,b){ return Math.max(a, Math.min(b,x)); }
+function canonKey(a,b){ return Math.min(a,b)+"x"+Math.max(a,b); }      // commutative key
+function allCanonKeys(){ const arr=[]; for(let a=2;a<=12;a++) for(let b=a;b<=12;b++) arr.push(a+"x"+b); return arr; } // 66
+const TOTAL_FACTS = 66;
 
 // The classic "killer set" — research consistently flags these as the hardest
-// (Caron 1996, Wong & Evans 2007, Cuoco). Anything 6–9 cross-product, plus 11s & 12s.
+// (Caron 1996, Wong & Evans 2007). 6–9 cross-products, plus 11s & 12s, canonicalised.
 const HARD_FACTS = (()=>{
   const ks = new Set();
   const hard = [6,7,8,9,11,12];
-  for (const a of hard) for (const b of hard) ks.add(a+"x"+b);
+  for (const a of hard) for (const b of hard) ks.add(canonKey(a,b));
   return Array.from(ks);
 })();
+const STRENGTH_NAMES = ["Unseen","Learning","Shaky","Familiar","Solid","Mastered"];
 
 // Elaboration: short verbal/visual hooks for the trickiest facts
 const MNEMONICS = {
@@ -2047,171 +2240,355 @@ const MNEMONICS = {
   "8x11":"11×8 = 88 — double the digit trick.",
 };
 
-function ensureSmartState(){
-  if (!state.smart) state.smart = { facts:{}, totalAnswered:0, totalCorrect:0, sessionsCompleted:0 };
-  if (!state.smart.facts) state.smart.facts = {};
+/* ---- Lab state + migration ---- */
+function ensureLab(){
+  if (!state.lab) state.lab = { facts:{}, totalAnswered:0, totalCorrect:0, sessionsCompleted:0, migrated:false };
+  if (!state.lab.facts) state.lab.facts = {};
+  if (!state.daily) state.daily = { streak:0, best:0, last:"", goal:20, history:{} };
+  if (!state.settings) state.settings = { sound:true, rate:0.95, voiceAnswer:false };
+  if (!state.lab.migrated){ migrateSmartToLab(); state.lab.migrated = true; }
+}
+function migrateSmartToLab(){
+  try{
+    if (state.smart && state.smart.facts){
+      const boxInterval = {1:0, 2:0.1, 3:1, 4:3, 5:7};
+      for (const ok in state.smart.facts){
+        const o = state.smart.facts[ok];
+        const parts = ok.split("x").map(Number);
+        const k = canonKey(parts[0], parts[1]);
+        const iv = boxInterval[o.box] != null ? boxInterval[o.box] : 0;
+        const cur = state.lab.facts[k];
+        if (!cur || (cur.interval||0) < iv){
+          state.lab.facts[k] = { ef:2.5, interval:iv, reps:(o.reps||o.box||1), lapses:(o.lapses||0),
+            dueAt:(o.dueAt||Date.now()), seen:true, lastTs:(o.lastTs||0), lastMs:(o.lastMs||0) };
+        }
+      }
+    }
+  }catch(e){}
+}
+function newFact(){ return { ef:2.5, interval:0, reps:0, lapses:0, dueAt:0, seen:true, lastTs:0, lastMs:0 }; }
+
+/* ---- SM-2 lite: grade by correctness AND speed ---- */
+function gradeFact(f, correct, ms){
+  const now = Date.now();
+  let q;                                   // recall quality 0..5
+  if (!correct) q = 1;
+  else if (ms == null) q = 4;              // unknown timing (MCQ/Fill) → "good"
+  else if (ms < 1500) q = 5;               // fast & confident
+  else if (ms < 3500) q = 4;               // solid
+  else q = 3;                              // correct but laboured
+  if (!correct){
+    f.lapses++; f.reps = 0;
+    f.ef = Math.max(1.3, f.ef - 0.2);
+    f.interval = 0;
+    f.dueAt = now + 10*MIN;                // re-show within the session window
+  } else {
+    f.reps++;
+    f.ef = clamp(f.ef + (0.1 - (5-q)*(0.08 + (5-q)*0.02)), 1.3, 2.8);
+    if (f.reps === 1) f.interval = (q>=4 ? 1 : 0);
+    else if (f.reps === 2) f.interval = (q>=4 ? 3 : 1);
+    else f.interval = Math.min(180, Math.round((f.interval||1) * f.ef));
+    if (f.interval < 1) f.dueAt = now + (q>=4 ? 8*60*MIN : 10*MIN);
+    else f.dueAt = now + f.interval*DAY;
+  }
+  f.lastTs = now; if (ms != null) f.lastMs = ms; f.seen = true;
+  return q;
+}
+function factStrength(f){
+  if (!f) return 0;
+  const i = f.interval || 0;
+  if (i <= 0) return f.reps>0 ? 8 : 0;
+  return clamp(Math.round(100*Math.log(1+i)/Math.log(1+60)), 0, 100);  // 1d≈17, 7d≈51, 21d≈75, 60d=100
+}
+function strengthBox(s){ if (s<=0) return 0; if (s<20) return 1; if (s<38) return 2; if (s<55) return 3; if (s<75) return 4; return 5; }
+function strengthName(s){ return STRENGTH_NAMES[strengthBox(s)]; }
+
+/* ---- The single entry point every mode calls ---- */
+function recordFactResult(a, b, correct, ms){
+  ensureLab();
+  const k = canonKey(a,b);
+  const f = state.lab.facts[k] || newFact();
+  gradeFact(f, correct, ms);
+  state.lab.facts[k] = f;
+  state.lab.totalAnswered++;
+  if (correct) state.lab.totalCorrect++;
+  touchDaily(1);
+  saveState();
+  return f;
 }
 
-function allFactKeys(){
-  const arr=[];
-  for (let a=2;a<=12;a++) for (let b=2;b<=12;b++) arr.push(a+"x"+b);
-  return arr;
-}
-function dueCount(now){
-  now = now || Date.now();
-  let n=0;
-  for (const k in state.smart.facts){
-    if (state.smart.facts[k].dueAt <= now) n++;
-  }
-  return n;
-}
-function unseenCount(){
-  ensureSmartState();
-  return allFactKeys().filter(k=>!state.smart.facts[k]).length;
-}
-function masteredCount(){
-  ensureSmartState();
-  let n=0;
-  for (const k in state.smart.facts){
-    if (state.smart.facts[k].box===5) n++;
-  }
-  return n;
-}
+/* ---- Deck stats ---- */
+function labDueCount(now){ now = now||Date.now(); let n=0; for (const k in state.lab.facts){ if (state.lab.facts[k].dueAt <= now) n++; } return n; }
+function labUnseen(){ return allCanonKeys().filter(k=>!state.lab.facts[k]).length; }
+function labMastered(){ let n=0; for (const k in state.lab.facts){ if (factStrength(state.lab.facts[k]) >= 75) n++; } return n; }
 function updateDueBadge(){
-  ensureSmartState();
+  ensureLab();
   const badge = $("#dueBadge"); if (!badge) return;
-  const due = dueCount();
+  const due = labDueCount();
   if (due>0 && !state.tutor){ badge.classList.remove("hide"); badge.textContent = due+" due"; }
   else badge.classList.add("hide");
 }
 
+/* ---- Daily habit / streak ---- */
+function yesterdayStr(){ const d=new Date(); d.setDate(d.getDate()-1); return d.getFullYear()+"-"+pad2(d.getMonth()+1)+"-"+pad2(d.getDate()); }
+function touchDaily(n){
+  if (!state.daily) state.daily = { streak:0, best:0, last:"", goal:20, history:{} };
+  const today = todayStr();
+  if (state.daily.last !== today){
+    state.daily.streak = (state.daily.last === yesterdayStr()) ? (state.daily.streak||0)+1 : 1;
+    state.daily.last = today;
+    state.daily.best = Math.max(state.daily.best||0, state.daily.streak);
+  }
+  state.daily.history[today] = (state.daily.history[today]||0) + n;
+}
+function todayCount(){ return (state.daily && state.daily.history[todayStr()]) || 0; }
+
+/* ---- Audio: Text-to-Speech (dual coding) ---- */
+const AUDIO = { voice:null };
+function pickVoice(){
+  try{
+    const vs = (window.speechSynthesis && speechSynthesis.getVoices()) || [];
+    AUDIO.voice =
+      vs.find(v=>/^en/i.test(v.lang) && /(natural|google|samantha|aria|jenny|libby|zira)/i.test(v.name)) ||
+      vs.find(v=>/^en/i.test(v.lang)) || vs[0] || null;
+  }catch(e){}
+}
+function speak(text){
+  if (!state.settings || !state.settings.sound) return;
+  try{
+    if (!('speechSynthesis' in window)) return;
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.rate = state.settings.rate || 0.95; u.pitch = 1.05;
+    if (AUDIO.voice) u.voice = AUDIO.voice;
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+function sayFact(a,b){ speak(`${a} times ${b} is ${a*b}`); }
+function toggleSound(){
+  ensureLab();
+  state.settings.sound = !state.settings.sound; saveState();
+  syncSoundUI();
+  if (state.settings.sound) speak("Sound on");
+}
+function syncSoundUI(){
+  const on = state.settings && state.settings.sound;
+  const pill = $("#soundPill"); if (pill){ pill.classList.toggle("on", !!on); const l=$("#soundLabel"); if(l) l.textContent = on?"🔊  Sound":"🔇  Muted"; }
+  const sw = $("#setSound"); if (sw) sw.classList.toggle("on", !!on);
+}
+
+/* ---- Settings modal ---- */
+function openSettings(){ ensureLab(); syncSettingsUI(); $("#setVeil").classList.add("show"); }
+function closeSettings(){ $("#setVeil").classList.remove("show"); }
+function syncSettingsUI(){
+  $("#setSound").classList.toggle("on", !!state.settings.sound);
+  $("#setRate").value = state.settings.rate || 0.95;
+  $("#setGoal").value = state.daily.goal || 20;
+  $("#setGoalVal").textContent = (state.daily.goal||20) + " facts/day";
+}
+function setToggle(key){ if (key==="sound") toggleSound(); }
+function setRate(v){ ensureLab(); state.settings.rate = parseFloat(v); saveState(); }
+function setGoal(v){ ensureLab(); state.daily.goal = parseInt(v,10); saveState(); $("#setGoalVal").textContent = state.daily.goal+" facts/day"; if ($("#screen-home").classList.contains("active")) renderTodayCard(); }
+
+/* ---- Derived-fact strategy coach (number sense, not rote) ---- */
+function strategyFor(a,b){
+  const p = a*b;
+  const has = n => (a===n||b===n);
+  const other = n => (a===n? b : a);
+  const digitsum = String(p).split("").reduce((s,d)=>s+ +d, 0);
+  if (a===b){
+    const near = `${a}×${a-1}=${a*(a-1)}, then +${a} → ${p}.`;
+    return { title:`${a} squared = ${p}`, steps:[ `A square: ${a} rows of ${a}.`, a>3?near:`Picture a ${a}×${a} grid.` ] };
+  }
+  if (has(10)){ const o=other(10); return { title:"×10 — just add a zero", steps:[ `${o} × 10 = ${o}0 = ${p}.` ] }; }
+  if (has(1)){ const o=other(1); return { title:"×1 — stays itself", steps:[ `Anything × 1 is itself → ${p}.` ] }; }
+  if (has(2)){ const o=other(2); return { title:"×2 — double it", steps:[ `Double ${o}: ${o} + ${o} = ${p}.` ] }; }
+  if (has(5)){ const o=other(5); return { title:"×5 — half of ×10", steps:[ `${o} × 10 = ${o}0, halve it → ${p}.`, "×5 answers always end in 0 or 5." ] }; }
+  if (has(9)){ const o=other(9); return { title:"×9 — ×10 minus one group", steps:[ `${o} × 10 = ${o}0, minus ${o} = ${p}.`, `Finger trick: bend finger #${o} — tens to its left, ones to its right.`, `Its digits add to 9 (${digitsum}).` ] }; }
+  if (has(4)){ const o=other(4); return { title:"×4 — double, then double again", steps:[ `${o} → ${o*2} → ${p}.` ] }; }
+  if (has(8)){ const o=other(8); return { title:"×8 — double three times", steps:[ `${o} → ${o*2} → ${o*4} → ${p}.` ] }; }
+  if (has(11)){ const o=other(11); if (o<=9) return { title:"×11 — double the digit", steps:[ `${o}${o} = ${p}.` ] }; return { title:"×11 = ×10 + one more", steps:[ `${o} × 10 = ${o}0, + ${o} = ${p}.` ] }; }
+  if (has(3)){ const o=other(3); return { title:"×3 — double, then one more group", steps:[ `Double ${o} → ${o*2}, + ${o} = ${p}.` ] }; }
+  if (has(6)){ const o=other(6); return { title:"×6 — ×5 then add one group", steps:[ `${o} × 5 = ${o*5}, + ${o} = ${p}.` ] }; }
+  if (has(12)){ const o=other(12); return { title:"×12 = ×10 + ×2", steps:[ `${o} × 10 = ${o}0, plus ${o} × 2 = ${o*2} → ${p}.` ] }; }
+  return { title:"Build it up", steps:[ `Count in ${a}s: ${[1,2,3,4].map(n=>a*n).join(", ")} … (${b} groups) = ${p}.` ] };
+}
+function strategyHTML(a,b){
+  const st = strategyFor(a,b);
+  return `<div class="st-title">💡  ${st.title}</div>` + st.steps.map(x=>`<span class="st-step">• ${x}</span>`).join("");
+}
+function mnemonicFor(a,b){ return MNEMONICS[a+"x"+b] || MNEMONICS[b+"x"+a] || null; }
+
+/* ---- Fact study modal ---- */
+let modalFact = null;
+function openFact(a,b){
+  ensureLab();
+  modalFact = {a,b};
+  const k = canonKey(a,b); const f = state.lab.facts[k]; const s = factStrength(f);
+  document.documentElement.style.setProperty("--accent", TABLE_COLORS[a]||TABLE_COLORS[b]||"#6C5CE7");
+  $("#factBig").innerHTML = `<span class="a">${a}</span> × ${b} = ${p_(a,b)}`;
+  const now = Date.now();
+  const dueTxt = f ? (f.dueAt<=now ? "due now" : "next review "+humanDelta(f.dueAt-now)) : "not started yet";
+  $("#factSub").textContent = f ? `${strengthName(s)} · practised ${f.reps} time${f.reps===1?"":"s"}${f.lapses?`, ${f.lapses} slip${f.lapses===1?"":"s"}`:""} · ${dueTxt}` : "New fact — tap “Drill this now” to start.";
+  $("#factStrength").style.width = s+"%";
+  $("#factStrengthLbl").textContent = `Memory strength: ${s}%`;
+  const tw = $("#factTwin");
+  if (a!==b){ tw.style.display=""; tw.innerHTML = `🔗  Learn this and you also know <b>${b} × ${a} = ${a*b}</b> — same answer, free.`; }
+  else tw.style.display = "none";
+  $("#factStrategy").innerHTML = strategyHTML(a,b);
+  const mn = mnemonicFor(a,b); const me = $("#factMnemonic");
+  if (mn){ me.style.display=""; me.textContent = mn; } else me.style.display = "none";
+  $("#factVeil").classList.add("show");
+  sayFact(a,b);
+}
+function p_(a,b){ return a*b; }
+function closeFact(){ $("#factVeil").classList.remove("show"); }
+function hearCurrentFact(){ if (modalFact) sayFact(modalFact.a, modalFact.b); }
+function drillCurrentFact(){ if (!modalFact) return; const {a,b}=modalFact; closeFact(); if (!$("#screen-smart").classList.contains("active")) setScreen("smart"); startSmartList([canonKey(a,b)], "single fact", false); }
+
+/* ---- Transient toast ---- */
+function toast(msg){
+  const t = document.createElement("div");
+  t.className = "streak";
+  t.style.cssText = "position:fixed;top:84px;left:50%;transform:translateX(-50%);z-index:95;font-family:Nunito;font-weight:800;padding:12px 18px;max-width:90vw;text-align:center";
+  t.textContent = msg; document.body.appendChild(t);
+  setTimeout(()=>t.remove(), 2800);
+}
+
 function goSmart(){
-  ensureSmartState();
+  ensureLab();
   $("#smartConfig").classList.remove("hide");
   $("#smartPlay").classList.add("hide");
   $("#smartResult").classList.add("hide");
+  renderLabHeader();
   renderSmartStats();
   renderMasteryMap();
-  $$("#smartPresets .preset").forEach(p=>{
-    p.onclick = ()=>startSmart(p.dataset.preset);
-  });
+  $$("#smartPresets .preset").forEach(p=>{ p.onclick = ()=>startSmart(p.dataset.preset); });
   document.documentElement.style.setProperty("--accent", "#6C5CE7");
   setScreen("smart");
 }
 
+function renderLabHeader(){
+  ensureLab();
+  const goal = state.daily.goal||20, done = todayCount();
+  const p = Math.min(1, done/goal);
+  const ring = $("#labGoalRing");
+  ring.style.setProperty("--p", p.toFixed(3));
+  ring.style.setProperty("--c", p>=1 ? "var(--ok)" : "var(--accent)");
+  $("#labGoalNum").textContent = done;
+  $("#labGoalTarget").textContent = goal;
+  const streak = state.daily.streak||0, active = state.daily.last===todayStr();
+  $("#labStreak").textContent = streak;
+  $("#labFlame").classList.toggle("cold", !(active && streak>0));
+  const due = labDueCount();
+  $("#labDueChip").textContent = due>0 ? `${due} due now` : "all caught up ✓";
+  $("#labGoalMsg").innerHTML = done>=goal
+    ? `🎉  Daily goal smashed — <b>${done}</b> facts reviewed today. Every extra rep locks them in deeper.`
+    : `<b>${goal-done}</b> more to hit today's goal. ${due>0 ? `<b>${due}</b> facts are due right now — clear those first.` : `Nothing due — introduce New cards or drill Hard facts.`}`;
+}
+
 function renderSmartStats(){
-  ensureSmartState();
-  const due = dueCount();
-  const unseen = unseenCount();
-  const mastered = masteredCount();
-  const total = 121;
-  const seen = total - unseen;
-  const pct = Math.round(100*mastered/total);
-  const acc = state.smart.totalAnswered>0 ? Math.round(100*state.smart.totalCorrect/state.smart.totalAnswered) : 0;
+  ensureLab();
+  const due = labDueCount(), unseen = labUnseen(), mastered = labMastered();
+  const seen = TOTAL_FACTS - unseen;
+  const acc = state.lab.totalAnswered>0 ? Math.round(100*state.lab.totalCorrect/state.lab.totalAnswered) : 0;
   $("#smartStats").innerHTML = `
     <div class="stat"><div class="v">${due}</div><div class="k">Due now</div></div>
-    <div class="stat"><div class="v">${seen}/${total}</div><div class="k">Cards seen</div></div>
-    <div class="stat"><div class="v">${mastered}</div><div class="k">Mastered (Box 5)</div></div>
-    <div class="stat"><div class="v">${pct}%</div><div class="k">Overall mastery</div></div>
+    <div class="stat"><div class="v">${seen}/${TOTAL_FACTS}</div><div class="k">Facts started</div></div>
+    <div class="stat"><div class="v">${mastered}</div><div class="k">Mastered</div></div>
+    <div class="stat"><div class="v">${Math.round(100*mastered/TOTAL_FACTS)}%</div><div class="k">Locked in</div></div>
     <div class="stat"><div class="v">${acc}%</div><div class="k">Lifetime accuracy</div></div>
-    <div class="stat"><div class="v">${state.smart.sessionsCompleted||0}</div><div class="k">Sessions done</div></div>
+    <div class="stat"><div class="v">${state.daily.best||0}🔥</div><div class="k">Best streak</div></div>
   `;
   $("#smartDuePill").innerHTML = `<span>${due} due · ${unseen} new</span>`;
 }
 
 function renderMasteryMap(){
-  ensureSmartState();
+  ensureLab();
   const t = $("#labTable"); if (!t) return;
   t.innerHTML="";
-  // top-left corner
   t.appendChild(Object.assign(document.createElement("div"),{className:"lab-h"}));
-  for (let b=2;b<=12;b++){
-    const h = document.createElement("div"); h.className="lab-h"; h.textContent="×"+b; t.appendChild(h);
-  }
+  for (let b=2;b<=12;b++){ const h = document.createElement("div"); h.className="lab-h"; h.textContent="×"+b; t.appendChild(h); }
   const now = Date.now();
   for (let a=2;a<=12;a++){
     const lh = document.createElement("div"); lh.className="lab-h"; lh.textContent=a+"·"; t.appendChild(lh);
     for (let b=2;b<=12;b++){
-      const k = a+"x"+b;
-      const f = state.smart.facts[k];
-      const box = f ? f.box : 0;
+      const k = canonKey(a,b);
+      const f = state.lab.facts[k];
+      const s = factStrength(f); const box = strengthBox(s);
       const cell = document.createElement("div");
       cell.className = "lab-cell b"+box;
       if (f && f.dueAt<=now) cell.classList.add("due");
       cell.innerHTML = `${a*b}<div class="a">${a}·${b}</div>`;
-      const dueTxt = f ? (f.dueAt<=now ? " · DUE NOW" : ` · review ${humanDelta(f.dueAt-now)}`) : "";
-      cell.title = `${a} × ${b} = ${a*b}\n${box===0?"Unseen":("Box "+box)}${f?` · ${f.reps} reps, ${f.lapses} lapses${dueTxt}`:""}`;
+      cell.title = `${a} × ${b} = ${a*b}\n${strengthName(s)} (${s}%) — tap to study`;
+      cell.style.cursor = "pointer";
+      cell.onclick = ()=>openFact(a,b);
       t.appendChild(cell);
     }
   }
 }
 
+// A spread of facts easy→hard for the 2-minute placement check
+function calibrationSet(){
+  return ["2x4","2x9","5x6","5x8","10x7","3x6","3x8","4x6","4x9","6x6","6x7","6x8","7x7","7x8","7x9","8x8","8x9","9x9","11x6","12x7","12x12"];
+}
 function buildSmartQueue(preset){
-  ensureSmartState();
+  ensureLab();
   const now = Date.now();
-  const keys = allFactKeys();
-  const due = [], unseen = [], seenAll = [];
+  const keys = allCanonKeys();
+  const due = [], unseen = [], seen = [];
   keys.forEach(k=>{
-    const f = state.smart.facts[k];
+    const f = state.lab.facts[k];
     if (!f) unseen.push(k);
-    else {
-      seenAll.push({k,f});
-      if (f.dueAt<=now) due.push({k,f});
-    }
+    else { seen.push({k,f}); if (f.dueAt<=now) due.push({k,f}); }
   });
   due.sort((a,b)=>a.f.dueAt-b.f.dueAt);
 
-  let queue = [], size;
-  if (preset==="quick"){
-    size = 10;
-    queue = due.slice(0, size).map(d=>d.k);
-    const need = size - queue.length;
-    if (need>0) queue = queue.concat(shuffle(unseen).slice(0, need));
+  let queue = [];
+  if (preset==="due"){
+    queue = due.map(d=>d.k).slice(0, 18);
+    if (queue.length < 12) queue = queue.concat(shuffle(unseen).slice(0, 12-queue.length));
   } else if (preset==="long"){
-    size = 20;
-    queue = due.slice(0, size).map(d=>d.k);
-    const need = size - queue.length;
-    if (need>0) queue = queue.concat(shuffle(unseen).slice(0, need));
+    queue = due.map(d=>d.k).slice(0, 24);
+    if (queue.length < 24) queue = queue.concat(shuffle(unseen).slice(0, 24-queue.length));
+    if (queue.length < 24) queue = queue.concat(shuffle(seen.map(x=>x.k).filter(k=>!queue.includes(k))).slice(0, 24-queue.length));
   } else if (preset==="hard"){
-    size = 15;
-    const hardDue = due.filter(d=>HARD_FACTS.includes(d.k)).map(d=>d.k);
-    const hardUnseen = HARD_FACTS.filter(k=>!state.smart.facts[k]);
-    const hardSeen = HARD_FACTS.filter(k=>state.smart.facts[k]);
-    queue = hardDue.slice(0, size);
-    let need = size - queue.length;
-    if (need>0){ queue = queue.concat(shuffle(hardUnseen).slice(0, need)); need = size - queue.length; }
-    if (need>0){ queue = queue.concat(shuffle(hardSeen.filter(k=>!queue.includes(k))).slice(0, need)); }
+    const hd = due.filter(d=>HARD_FACTS.includes(d.k)).map(d=>d.k);
+    const hu = HARD_FACTS.filter(k=>!state.lab.facts[k]);
+    const hs = HARD_FACTS.filter(k=>state.lab.facts[k]);
+    queue = hd.slice(0, 15);
+    if (queue.length < 15) queue = queue.concat(shuffle(hu).slice(0, 15-queue.length));
+    if (queue.length < 15) queue = queue.concat(shuffle(hs.filter(k=>!queue.includes(k))).slice(0, 15-queue.length));
   } else if (preset==="new"){
-    size = 8;
-    queue = shuffle(unseen).slice(0, size);
+    queue = shuffle(unseen).slice(0, 8);
   } else if (preset==="weak"){
-    seenAll.sort((a,b)=>{
-      if (a.f.box !== b.f.box) return a.f.box - b.f.box;
-      return (b.f.lapses||0) - (a.f.lapses||0);
-    });
-    queue = seenAll.slice(0, 12).map(x=>x.k);
-    if (queue.length < 12){
-      queue = queue.concat(shuffle(unseen).slice(0, 12-queue.length));
-    }
+    seen.sort((a,b)=> (factStrength(a.f)-factStrength(b.f)) || ((b.f.lapses||0)-(a.f.lapses||0)) );
+    queue = seen.slice(0, 12).map(x=>x.k);
+    if (queue.length < 12) queue = queue.concat(shuffle(unseen).slice(0, 12-queue.length));
   }
   return shuffle(queue);
 }
 
 let smart = null;
 function startSmart(preset){
-  ensureSmartState();
-  const queue = buildSmartQueue(preset);
-  if (!queue.length){
-    if (preset==="new"){ alert("All 121 facts have been introduced. Try Hard facts or Weakest 12."); return; }
-    alert("All caught up! No cards due right now. Try 'New cards' or 'Hard facts'.");
+  ensureLab();
+  let queue, diagnostic=false, label=preset;
+  if (preset==="calibrate"){ queue = shuffle(calibrationSet().slice()); diagnostic=true; label="calibrate"; }
+  else queue = buildSmartQueue(preset);
+  if (!queue || !queue.length){
+    if (preset==="new") toast("All 66 facts have been introduced! Try Hard facts or Weakest 12.");
+    else toast("All caught up — nothing due. Try New cards, Hard facts, or Calibrate.");
     return;
   }
+  startSmartList(queue, label, diagnostic);
+}
+function startSmartList(queue, label, diagnostic){
   smart = {
-    queue: queue.slice(), original: queue.slice(),
-    i:0, ok:0, bad:0, streak:0,
+    queue: queue.slice(), i:0, ok:0, bad:0, streak:0,
     promotions:0, demotions:0, newCards:0,
-    startedAt: Date.now(), questionStart:0, currentKey:null,
-    preset,
+    known:0, shaky:0, gaps:0,
+    startedAt: Date.now(), questionStart:0, currentKey:null, shownA:0, shownB:0,
+    preset: label||"session", diagnostic: !!diagnostic,
   };
   $("#smartConfig").classList.add("hide");
   $("#smartResult").classList.add("hide");
@@ -2222,23 +2599,25 @@ function startSmart(preset){
 function renderSmartCard(){
   const k = smart.queue[smart.i];
   smart.currentKey = k;
-  const [a,b] = k.split("x").map(Number);
-  const f = state.smart.facts[k];
-  const box = f ? f.box : 0;
-  document.documentElement.style.setProperty("--accent", TABLE_COLORS[a] || "#6C5CE7");
+  let [a,b] = k.split("x").map(Number);
+  if (Math.random()<0.5){ const t=a; a=b; b=t; }   // vary orientation (commutativity)
+  smart.shownA = a; smart.shownB = b;
+  const f = state.lab.facts[k]; const s = factStrength(f); const box = strengthBox(s);
+  document.documentElement.style.setProperty("--accent", TABLE_COLORS[a] || TABLE_COLORS[b] || "#6C5CE7");
   $("#smartQNum").textContent = (smart.i+1)+"/"+smart.queue.length;
   $("#smartOk").textContent = smart.ok;
   $("#smartBad").textContent = smart.bad;
   $("#smartStreak").textContent = smart.streak + (smart.streak>=5?" ⚡":smart.streak>=3?" 🔥":"");
-  $("#smartBoxChip").textContent = BOX_LABEL[box];
+  $("#smartBoxChip").textContent = smart.diagnostic ? "🧭  Placement check"
+    : ["📦  New fact","🌱  Learning","🟠  Shaky","🟡  Familiar","🟢  Solid","⭐  Mastered"][box];
   $("#smartStem").innerHTML = `<span class="a">${a}</span> × <span class="b">${b}</span> = ?`;
   $("#smartFeedback").textContent=" "; $("#smartFeedback").className="feedback";
-  $("#smartMnemonic").classList.add("hide");
-  $("#smartBoxJump").classList.add("hide");
+  ["#smartTwin","#smartStrategy","#smartMnemonic","#smartBoxJump"].forEach(id=>$(id).classList.add("hide"));
   const inp = $("#smartInput");
   inp.value=""; inp.disabled=false; inp.classList.remove("flash-ok","flash-bad");
   setTimeout(()=>inp.focus(), 30);
   smart.questionStart = Date.now();
+  speak(`${a} times ${b}`);   // hear the question (no answer) — phonological loop
 }
 
 function submitSmart(){
@@ -2247,102 +2626,79 @@ function submitSmart(){
   if (inp.disabled) return;
   const v = parseInt((inp.value||"").trim(),10);
   if (isNaN(v)) return;
-  const k = smart.currentKey;
-  const [a,b] = k.split("x").map(Number);
-  const ans = a*b;
+  finishSmart(v);
+}
+function finishSmart(v){
+  const inp = $("#smartInput");
+  const k = smart.currentKey, a = smart.shownA, b = smart.shownB, ans = a*b;
   const ms = Date.now() - smart.questionStart;
-  const correct = v===ans;
-  const f0 = state.smart.facts[k];
-  const fromBox = f0 ? f0.box : 0;
-  if (!f0) smart.newCards++;
+  const correct = (v === ans);
+  const fBefore = state.lab.facts[k]; const sBefore = factStrength(fBefore);
+  if (!fBefore) smart.newCards++;
 
-  // Grade & reschedule
-  let f = state.smart.facts[k] || { box:1, reps:0, lapses:0, dueAt:0, lastMs:0, lastTs:0 };
-  if (correct){
-    smart.ok++; smart.streak++;
-    if (ms > 5000){
-      // correct but slow → stay in current box
-    } else {
-      f.box = Math.min(5, f.box + 1);
-    }
-    f.reps++;
-  } else {
-    smart.bad++; smart.streak=0;
-    f.box = Math.max(1, f.box - 1);
-    f.lapses++;
+  const f = recordFactResult(a, b, correct, ms);
+  if (smart.diagnostic && correct && ms < 3500){   // trust a fast correct as already-known
+    f.reps = Math.max(f.reps, 3); f.interval = 14; f.dueAt = Date.now() + 14*DAY; saveState();
   }
-  f.lastMs = ms; f.lastTs = Date.now();
-  f.dueAt = Date.now() + BOX_INTERVALS[f.box];
-  state.smart.facts[k] = f;
-  state.smart.totalAnswered++;
-  if (correct) state.smart.totalCorrect++;
-  saveState();
-
-  if (f.box > fromBox) smart.promotions++;
-  if (f.box < fromBox) smart.demotions++;
-
+  const sAfter = factStrength(f); const boxBefore = strengthBox(sBefore), boxAfter = strengthBox(sAfter);
+  if (smart.diagnostic){ if (correct && ms<3500) smart.known++; else if (correct) smart.shaky++; else smart.gaps++; }
+  if (boxAfter > boxBefore) smart.promotions++;
+  if (boxAfter < boxBefore) smart.demotions++;
+  if (correct){ smart.ok++; smart.streak++; } else { smart.bad++; smart.streak=0; }
   if (smart.streak===3) earnBadge("fire");
   earnBadge("seedling");
 
-  inp.disabled = true;
-  void inp.offsetWidth;
+  inp.disabled = true; void inp.offsetWidth;
   inp.classList.add(correct ? "flash-ok" : "flash-bad");
+  sayFact(a,b);   // hear the full fact, right after recalling it
 
   if (correct){
-    const speed = ms<2000 ? "⚡  Lightning fast!" : ms<4000 ? "Nice." : "Got it — try faster next time.";
+    const speed = ms<1500 ? "⚡  Lightning fast!" : ms<3500 ? "Nice and quick." : "Got it.";
     $("#smartFeedback").innerHTML = `✅  ${a} × ${b} = <b>${ans}</b> · ${speed}`;
     $("#smartFeedback").className = "feedback ok";
   } else {
-    $("#smartFeedback").innerHTML = `❌  ${a} × ${b} = <b>${ans}</b>. You said ${v}.`;
+    $("#smartFeedback").innerHTML = `❌  ${a} × ${b} = <b>${ans}</b>. You said ${isNaN(v)?"—":v}.`;
     $("#smartFeedback").className = "feedback bad";
-    // Re-insert the missed card ~3 cards later for in-session retrieval
-    const insertAt = Math.min(smart.queue.length, smart.i + 3);
-    smart.queue.splice(insertAt, 0, k);
+    if (!smart.diagnostic){ const at = Math.min(smart.queue.length, smart.i+3); smart.queue.splice(at, 0, k); } // re-test soon
   }
 
-  // Mnemonic shown on wrong OR slow (elaboration helps when it's needed, not always)
-  if (MNEMONICS[k] && (!correct || ms>3000)){
-    const mn = $("#smartMnemonic");
-    mn.textContent = MNEMONICS[k];
-    mn.classList.remove("hide");
+  // Commutativity reveal
+  if (a!==b){
+    const tw = $("#smartTwin");
+    tw.innerHTML = `🔗  You also just practised <b>${b} × ${a} = ${ans}</b> — same answer!`;
+    tw.classList.remove("hide");
+  }
+  // Strategy + mnemonic when wrong or slow (coaching when it's needed)
+  if (!correct || ms>3000){
+    const sc = $("#smartStrategy"); sc.innerHTML = strategyHTML(a,b); sc.classList.remove("hide");
+    const mn = mnemonicFor(a,b);
+    if (mn){ const m = $("#smartMnemonic"); m.textContent = mn; m.classList.remove("hide"); }
+  }
+  // Schedule banner (not during placement)
+  if (!smart.diagnostic){
+    const jump = $("#smartBoxJump"); const next = f.dueAt - Date.now();
+    if (boxAfter > boxBefore){ jump.className="box-jump"; jump.textContent = `⬆  Stronger! Next review ${humanDelta(next)}.`; jump.classList.remove("hide"); }
+    else if (boxAfter < boxBefore){ jump.className="box-jump down"; jump.textContent = `⬇  We'll show this again ${humanDelta(next)}.`; jump.classList.remove("hide"); }
+    else if (correct){ jump.className="box-jump same"; jump.textContent = `📦  Next review ${humanDelta(next)}.`; jump.classList.remove("hide"); }
   }
 
-  // Box change banner
-  const jump = $("#smartBoxJump");
-  if (f.box > fromBox){
-    jump.className = "box-jump";
-    jump.textContent = `⬆  ${fromBox===0?"New":"Box "+fromBox} → Box ${f.box} · next review ${BOX_NEXT[f.box]}`;
-    jump.classList.remove("hide");
-  } else if (f.box < fromBox){
-    jump.className = "box-jump down";
-    jump.textContent = `⬇  Slipped to Box ${f.box} · we'll show it again ${BOX_NEXT[f.box]}`;
-    jump.classList.remove("hide");
-  } else if (correct){
-    jump.className = "box-jump same";
-    jump.textContent = `📦  Holding at Box ${f.box} · next review ${BOX_NEXT[f.box]}`;
-    jump.classList.remove("hide");
-  }
-
+  const delay = correct ? (a!==b ? 1500 : 1100) : 2400;
   setTimeout(()=>{
     smart.i++;
     if (smart.i >= smart.queue.length) return endSmart();
     renderSmartCard();
-  }, correct ? 1100 : 2200);
+  }, delay);
 }
 
 function endSmart(){
-  state.smart.sessionsCompleted = (state.smart.sessionsCompleted||0) + 1;
+  ensureLab();
+  state.lab.sessionsCompleted = (state.lab.sessionsCompleted||0) + 1;
   saveState();
   const totalAnswered = smart.ok + smart.bad;
   const pct = totalAnswered>0 ? Math.round(100*smart.ok/totalAnswered) : 0;
-
-  // Compute next due across the deck
-  let nextDue = null;
   const now = Date.now();
-  for (const k in state.smart.facts){
-    const d = state.smart.facts[k].dueAt;
-    if (d > now && (nextDue===null || d<nextDue)) nextDue = d;
-  }
+  let nextDue = null;
+  for (const k in state.lab.facts){ const d = state.lab.facts[k].dueAt; if (d>now && (nextDue===null||d<nextDue)) nextDue = d; }
   const nextMsg = nextDue ? humanDelta(nextDue - now) : "soon";
 
   if (smart.promotions>=10) earnBadge("star");
@@ -2350,25 +2706,44 @@ function endSmart(){
 
   $("#smartPlay").classList.add("hide");
   const r = $("#smartResult"); r.classList.remove("hide");
-  r.innerHTML = `
-    <div class="card result">
-      <h2 class="display">Session complete</h2>
-      <div class="resgrid">
-        <div class="stat"><div class="v">${smart.ok}/${totalAnswered}</div><div class="k">Correct</div></div>
-        <div class="stat"><div class="v">${pct}%</div><div class="k">Accuracy</div></div>
-        <div class="stat"><div class="v">⬆  ${smart.promotions}</div><div class="k">Box promotions</div></div>
-        <div class="stat"><div class="v">⬇  ${smart.demotions}</div><div class="k">Lapses</div></div>
-        <div class="stat"><div class="v">${smart.newCards}</div><div class="k">New facts seen</div></div>
-        <div class="stat"><div class="v">${masteredCount()}</div><div class="k">Total mastered</div></div>
-      </div>
-      <div class="blurb">🧠  Memory science says: come back ${nextMsg} for the next wave — that's the sweet spot where your brain works hardest to keep what you just learned. Five minutes daily beats one big cram.</div>
-      <div class="row">
-        <button class="btn" onclick="goSmart()">See mastery map →</button>
-        <button class="btn ghost" onclick="startSmart('${smart.preset}')">Another ${smart.preset} session</button>
-        <button class="btn ghost right" onclick="goHome()">Home</button>
-      </div>
-    </div>
-  `;
+
+  if (smart.diagnostic){
+    r.innerHTML = `
+      <div class="card result">
+        <h2 class="display">🧭  Placement complete</h2>
+        <p class="muted">Here's where you stand. Your daily reviews will now zero in on the gaps and lightly refresh what you already own.</p>
+        <div class="placement">
+          <div class="pc know"><div class="v">${smart.known}</div><div class="k">Already own</div></div>
+          <div class="pc shaky"><div class="v">${smart.shaky}</div><div class="k">Shaky</div></div>
+          <div class="pc gap"><div class="v">${smart.gaps}</div><div class="k">Need work</div></div>
+        </div>
+        <div class="blurb">🧠  Now hit <b>Daily Review</b> every day — short and consistent is how the tables move into long-term memory.</div>
+        <div class="row">
+          <button class="btn" onclick="startSmart('due')">Start Daily Review →</button>
+          <button class="btn ghost" onclick="goSmart()">See mastery map</button>
+          <button class="btn ghost right" onclick="goHome()">Home</button>
+        </div>
+      </div>`;
+  } else {
+    r.innerHTML = `
+      <div class="card result">
+        <h2 class="display">Session complete</h2>
+        <div class="resgrid">
+          <div class="stat"><div class="v">${smart.ok}/${totalAnswered}</div><div class="k">Correct</div></div>
+          <div class="stat"><div class="v">${pct}%</div><div class="k">Accuracy</div></div>
+          <div class="stat"><div class="v">⬆  ${smart.promotions}</div><div class="k">Got stronger</div></div>
+          <div class="stat"><div class="v">${smart.newCards}</div><div class="k">New facts</div></div>
+          <div class="stat"><div class="v">${labMastered()}</div><div class="k">Mastered</div></div>
+          <div class="stat"><div class="v">${state.daily.streak||0}🔥</div><div class="k">Day streak</div></div>
+        </div>
+        <div class="blurb">🧠  Come back ${nextMsg} for the next wave — that's the sweet spot where recall sticks. Daily beats cramming.</div>
+        <div class="row">
+          <button class="btn" onclick="goSmart()">Mastery map →</button>
+          <button class="btn ghost" onclick="startSmart('${smart.preset==='single fact'?'due':smart.preset}')">Another session</button>
+          <button class="btn ghost right" onclick="goHome()">Home</button>
+        </div>
+      </div>`;
+  }
   if (smart.bad===0 && smart.ok>0) confetti();
 }
 
@@ -2381,26 +2756,110 @@ function humanDelta(ms){
   return `in ${d} day${d===1?"":"s"}`;
 }
 
-document.addEventListener("DOMContentLoaded",()=>{
-  const si = $("#smartInput");
-  if (!si) return;
-  si.addEventListener("keydown", e=>{
-    if (e.key==="Enter"){ e.preventDefault(); submitSmart(); }
+/* ---- Optional voice answer (say it out loud) ---- */
+let recog = null;
+function smartListen(){
+  const mic = $("#smartMic");
+  try{
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR){ toast("Voice input isn't supported in this browser — just type 🙂"); return; }
+    if (recog){ try{ recog.stop(); }catch(e){} recog=null; mic.classList.remove("listening"); return; }
+    recog = new SR(); recog.lang="en-US"; recog.interimResults=false; recog.maxAlternatives=4;
+    mic.classList.add("listening");
+    recog.onresult = (e)=>{
+      let said="";
+      for (const r of e.results){ for (let i=0;i<r.length;i++) said += " "+r[i].transcript; }
+      const num = wordsToNumber(said);
+      mic.classList.remove("listening"); recog=null;
+      if (num!=null){ $("#smartInput").value = String(num); submitSmart(); }
+      else toast(`Heard “${said.trim()}” — try again or type it.`);
+    };
+    recog.onerror = ()=>{ mic.classList.remove("listening"); recog=null; };
+    recog.onend = ()=>{ mic.classList.remove("listening"); recog=null; };
+    recog.start();
+  }catch(e){ if(mic) mic.classList.remove("listening"); toast("Couldn't start the mic."); }
+}
+function wordsToNumber(s){
+  s = (s||"").toLowerCase().replace(/[^a-z0-9\s-]/g," ");
+  const d = s.match(/\d{1,4}/); if (d) return parseInt(d[0],10);
+  const small = {zero:0,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12,thirteen:13,fourteen:14,fifteen:15,sixteen:16,seventeen:17,eighteen:18,nineteen:19};
+  const tens = {twenty:20,thirty:30,forty:40,fourty:40,fifty:50,sixty:60,seventy:70,eighty:80,ninety:90};
+  let cur=0, found=false;
+  s.split(/[\s-]+/).forEach(w=>{
+    if (w==="hundred"){ cur=(cur||1)*100; found=true; }
+    else if (small[w]!=null){ cur+=small[w]; found=true; }
+    else if (tens[w]!=null){ cur+=tens[w]; found=true; }
   });
-  si.addEventListener("input", e=>{ e.target.value = e.target.value.replace(/[^\d]/g,"").slice(0,4); });
-});
+  return found ? cur : null;
+}
+
+/* ---- Home "Today" habit card ---- */
+function renderTodayCard(){
+  ensureLab();
+  const host = $("#todayCard"); if (!host) return;
+  if (state.tutor){ host.classList.add("hide"); return; }
+  host.classList.remove("hide");
+  const goal = state.daily.goal||20, done = todayCount(), p = Math.min(1, done/goal);
+  const streak = state.daily.streak||0, active = state.daily.last===todayStr();
+  const due = labDueCount(), mastered = labMastered(), unseen = labUnseen();
+  let heat=""; const today=new Date();
+  for (let i=20;i>=0;i--){
+    const d=new Date(today); d.setDate(d.getDate()-i);
+    const ds=d.getFullYear()+"-"+pad2(d.getMonth()+1)+"-"+pad2(d.getDate());
+    const c=(state.daily.history[ds]||0);
+    const lvl = c===0?0 : c<6?1 : c<15?2 : c<30?3 : 4;
+    heat += `<i class="h${lvl}${i===0?' today':''}" title="${ds}: ${c} reviews"></i>`;
+  }
+  const msg = done>=goal
+    ? `🎉  <b>Daily goal done!</b> You reviewed <b>${done}</b> facts today. Come back tomorrow to keep the streak alive.`
+    : due>0 ? `<b>${due}</b> facts are ready for review — clearing these now is what makes them stick. <b>${goal-done}</b> to today's goal.`
+    : (active && streak>0) ? `Keep going to <b>${goal}</b> today — you're on a roll.`
+    : unseen===TOTAL_FACTS ? `New here? Take the <b>2-minute placement</b> so practice targets exactly what you need.`
+    : `Start your daily 5 minutes. <b>Short &amp; consistent</b> beats cramming every time.`;
+  host.innerHTML = `
+    <div class="today-grid">
+      <div class="goal-ring" style="--p:${p.toFixed(3)};--c:${p>=1?'var(--ok)':'var(--accent)'}">
+        <div class="inner"><div class="big">${done}</div><div class="sub">of ${goal}</div></div>
+      </div>
+      <div class="today-main">
+        <div class="today-head">
+          <span class="flame ${active&&streak>0?'':'cold'}"><span class="n">🔥 </span>${streak}-day streak</span>
+          <span class="box-chip">${mastered}/${TOTAL_FACTS} mastered</span>
+          <span class="box-chip">${due>0?`${due} due now`:'all caught up ✓'}</span>
+        </div>
+        <div class="today-msg">${msg}</div>
+        <div class="heat-wrap"><span>Last 3 weeks</span><div class="heat">${heat}</div></div>
+        <div class="today-cta">
+          <button class="btn" onclick="goSmart()">🧠  ${due>0?'Review due facts':'Open Memory Lab'} →</button>
+        </div>
+      </div>
+    </div>`;
+}
 
 /* ============ Init ============ */
 function init(){
-  // safety: ensure version
   state = loadState();
+  ensureLab();
+  // Text-to-speech voices load asynchronously
+  if ('speechSynthesis' in window){ pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
   renderHome();
+  syncSoundUI();
   // sync nameInput live
   $("#nameInput").addEventListener("change", saveName);
   $("#nameInput").addEventListener("blur", saveName);
-  // global shortcut: ESC to home
+  // Memory Lab input
+  const si = $("#smartInput");
+  if (si){
+    si.addEventListener("keydown", e=>{ if (e.key==="Enter"){ e.preventDefault(); submitSmart(); } });
+    si.addEventListener("input", e=>{ e.target.value = e.target.value.replace(/[^\d]/g,"").slice(0,4); });
+  }
+  // global shortcut: ESC closes a modal, else go home
   document.addEventListener("keydown", e=>{
-    if (e.key==="Escape"){ goHome(); }
+    if (e.key==="Escape"){
+      if ($("#factVeil").classList.contains("show")) return closeFact();
+      if ($("#setVeil").classList.contains("show")) return closeSettings();
+      goHome();
+    }
   });
 }
 document.addEventListener("DOMContentLoaded", init);
